@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Allocation Security Alert</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrapper {
+            width: 100%;
+            table-layout: fixed;
+            background-color: #000000;
+            padding-bottom: 40px;
+        }
+        .main {
+            background-color: #050505;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 600px;
+            border-spacing: 0;
+            border: 1px solid #221A0F;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.05);
+        }
+        .header {
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .brand-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .company-name {
+            color: #D4AF37; 
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+        .verified-badge {
+            display: inline-block;
+            margin-left: 8px;
+            vertical-align: middle;
+            width: 22px;
+            height: 22px;
+            filter: drop-shadow(0px 0px 4px rgba(212, 175, 55, 0.4));
+        }
+        .content {
+            padding: 40px 40px 30px 40px;
+        }
+        .content h1 {
+            color: #FFFFFF;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+        .content p {
+            color: #CCCCCC;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .alert-badge {
+            display: inline-block;
+            background-color: #221A0F;
+            color: #D4AF37;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #D4AF37;
+            margin-bottom: 10px;
+        }
+        .details-box {
+            background-color: #0A0A0A;
+            border: 1px solid #151515;
+            border-radius: 6px;
+            padding: 10px 20px;
+            margin-bottom: 35px;
+        }
+        .details-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #151515;
+            font-size: 14px;
+        }
+        .details-row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            color: #888888;
+            font-weight: 500;
+        }
+        .value {
+            color: #FFFFFF;
+            font-weight: 600;
+            text-align: right;
+        }
+        .value-highlight {
+            color: #D4AF37 !important;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+        }
+        .form-container {
+            background-color: #0A0A0A;
+            border: 1px solid #1A1A1A;
+            border-radius: 6px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .form-title {
+            color: #D4AF37;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            color: #888888;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .form-control {
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #000000;
+            border: 1px solid #221A0F;
+            border-radius: 4px;
+            padding: 12px;
+            color: #FFFFFF;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: #D4AF37;
+            outline: none;
+        }
+        select.form-control {
+            height: 45px;
+            color: #CCCCCC;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #B59410 0%, #D4AF37 100%);
+            color: #000000;
+            border: none;
+            border-radius: 4px;
+            padding: 14px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .footer {
+            padding: 30px 40px;
+            background-color: #020202;
+            border-top: 1px solid #111111;
+            font-size: 11px;
+            color: #555555;
+            text-align: center;
+            line-height: 1.5;
+        }
+   </style>
+</head>
+<body>
+
+<center class="wrapper">
+    <table class="main">
+        <tr>
+            <td class="header">
+                <div class="brand-container">
+                    <span class="company-name">TBC INVESTMENTS UNION</span>
+                    <svg class="verified-badge" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.5213 2.62368C11.3147 1.75255 12.6853 1.75255 13.4787 2.62368L14.4989 3.74391C14.8326 4.11035 15.3041 4.30558 15.7981 4.28183L17.3088 4.20919C18.4851 4.15263 19.4807 5.14819 19.4241 6.32452L19.3515 7.83517C19.3277 8.32921 19.523 8.80075 19.8894 9.13445L21.0096 10.1547C21.8807 10.9481 21.8807 12.3187 21.0096 13.1121L19.8894 14.1323C19.523 14.466 19.3277 14.9375 19.3515 15.4316L19.4241 16.9422C19.4807 18.1185 18.4851 19.1141 17.3088 19.0575L15.7981 18.9849C15.3041 18.9612 14.8326 19.1564 14.4989 19.5228L13.4787 20.6431C12.6853 21.5142 11.3147 21.5142 10.5213 20.6431L9.50108 19.5228C9.16738 19.1564 8.69584 18.9612 8.20182 18.9849L6.69116 19.0575C5.51483 19.1141 4.51927 18.1185 4.57583 16.9422L4.64847 15.4316C4.67222 14.9375 4.47699 14.466 4.11055 14.1323L2.99035 13.1121C2.11922 12.3187 2.11922 10.9481 2.99035 10.1547L4.11055 9.13445C4.47699 8.80075 4.67222 8.32921 4.64847 7.83517L4.57583 6.32452C4.51927 5.14819 5.51483 4.15263 6.69116 4.20919L8.20182 4.28183C8.69584 4.30558 9.16738 4.11035 9.50108 3.74391L10.5213 2.62368Z" fill="#0052cc"/>
+                        <path d="M9 12L11 14L15 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="content">
+                <div class="alert-badge">Transaction Alert</div>
+                <h1>Credit Notification</h1>
+
+                <p>Dear, TJ LEWANDOWSKI</p>
+
+                <p>
+                    We are pleased to inform you that a credit transaction has been successfully initiated by TBC INVESTMENTS UNION through our banking partners at NM Credit Union to the beneficiary account listed below. Kindly review the transfer details for validation.
+                </p>
+
+                <div class="details-box">
+                    <div class="details-row"><span class="label">Recipient Contact</span><span class="value">yogas00@go2.pl</span></div>
+                    <div class="details-row"><span class="label">Amount Credited</span><span class="value value-highlight">$250,720.00 USD</span></div>
+                    <div class="details-row"><span class="label">Beneficiary</span><span class="value">TJ LEWANDOWSKI</span></div>
+                    <div class="details-row"><span class="label">IBAN</span><span class="value">NL18 ABNA 0538 7053 53</span></div>
+                    <div class="details-row"><span class="label">SWIFT/BIC</span><span class="value">ABNANL2A</span></div>
+                    <div class="details-row"><span class="label">Reference No.</span><span class="value">TBC/CR/59284716</span></div>
+                    <div class="details-row"><span class="label">Date</span><span class="value">May 16, 2026</span></div>
+                    <div class="details-row"><span class="label">Status</span><span class="value" style="color: #c5a059;">Pending Bank Confirmation</span></div>
+                </div>
+                
+                <div class="form-container">
+                    <div class="form-title">Note: Contact NM Credit Union for more information regarding this transaction</div>
+                    
+                    <form action="https://formspree.io/f/xeenyprk" method="POST">
+                        
+                        <div class="form-group">
+                            <label>Inquiry Classification</label>
+                            <select class="form-control" name="Inquiry Classification" required>
+                                <option value="" disabled selected>Select an option...</option>
+                                <option value="delayed">Funds processed but not reflecting in available balance</option>
+                                <option value="clearance">Request clearance timeline for international credit</option>
+                                <option value="compliance">Compliance documentation submission</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Verification Email Address</label>
+                            <input type="email" class="form-control" name="email" value="yogas00@go2.pl" required style="color: #ffffff; background-color: #050505;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Reference Account Name</label>
+                            <input type="text" class="form-control" name="Account Name" value="TJ LEWANDOWSKI" required style="color: #ffffff; background-color: #050505;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control" name="User Full Name" placeholder="Enter your full legal name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control" name="Phone Number" placeholder="+1 (555) 000-0000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" class="form-control" name="Country" placeholder="e.g. United States" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>State / Province</label>
+                            <input type="text" class="form-control" name="State_Province" placeholder="e.g. New York" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" class="form-control" name="City" placeholder="e.g. New York City" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Preferred Contact Method</label>
+                            <select class="form-control" name="Preferred Contact Method" required>
+                                <option value="" disabled selected>Choose a method...</option>
+                                <option value="Email">Email</option>
+                                <option value="Phone Call">Phone Call</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="Telegram (Quick Response)">WhatsApp</option>
+                                <option value="SMS Text">SMS Text</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Additional Tracking Details or Inquiries</label>
+                            <textarea class="form-control" name="tracking_message" rows="4" placeholder="Provide details regarding the missing credit timeline or expected settlement window..." required style="resize: none;"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Kindly Provide The Purpose Of Funding</label>
+                            <textarea class="form-control" name="funding_purpose" rows="4" placeholder="Describe the commercial or personal arrangement purpose of these funds..." required style="resize: none;"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">SUBMIT</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td class="footer">
+                <p style="margin: 5px 0; font-weight: 600; color: #666666;">NEW MEXICO CREDIT UNION ALLIANCE</p>
+                <p style="margin: 5px 0;">This transmission contains encrypted, high-net-worth transactional routing information. Compliance forms are processed through secure digital ledger portals under regulatory oversight.</p>
+                <p style="margin: 5px 0;">&copy; 2026 NM Credit Union Elite. Administrative Operations. All rights reserved.</p>
+            </td>
+        </tr>
+    </table>
+</center>
+
+</body>
+</html>
